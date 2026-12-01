@@ -1,7 +1,9 @@
 export function StudentTemplate(data, id) {
-  // check if showreel is linked
+  // check if showreel and/or linktree exists
   const showreel = data.showreel.trim();
   let showreelExists = showreel.length > 0 ? true : false;
+  const link = data.link.trim();
+  let linkExists = link.length > 0 ? true : false;
 
   // if no showreel linked, hide that element
   return `
@@ -12,7 +14,7 @@ export function StudentTemplate(data, id) {
     >
       <div class="mx-auto my-auto aspect-square w-50 md:w-100">
         <img
-          class="h-full max-h-full w-full max-w-full rounded-full object-cover object-center"
+          class="h-full max-h-full w-full max-w-full rounded-full object-cover object-center border-2"
           src="./assets/images/${id}/profile.png"
           alt=""
         />
@@ -25,8 +27,7 @@ export function StudentTemplate(data, id) {
             <h3 class="">${data.name}</h3>
             <h4 class="">${data.speciality}</h4>
           </div>
-          <a href="${data.link}" class="hidden md:inline"><i class="fa-brands fa-linktree"></i> linktr.ee</a>
-          <a href="${data.link}" class="md:hidden"><i class="fa-brands fa-linktree"></i></a>
+          <a href="${data.link}" class="${linkExists ? "" : "hidden"}"><i class="fa-brands fa-linktree"></i><p class="hidden md:inline">linktr.ee</p></a>
         </div>
         <p class="">${data.artistStatement}</p>
       </section>
@@ -40,7 +41,7 @@ export function StudentTemplate(data, id) {
     >
       <iframe
         class="h-full w-full"
-        src="${showreel}"
+        src="https://www.youtube.com/embed/${showreel}"
         title="YouTube video player"
         frameborder="0"
         allow="
@@ -76,11 +77,31 @@ export function StudentTemplate(data, id) {
         <img
           onerror="hideParentElement(this)"
           class="h-full max-h-full w-full max-w-full rounded-lg object-cover object-center"
+          src="./assets/images/${id}/gallery01.gif"
+          alt=""
+          onclick="galleryView(this)"
+        />
+      </div>
+
+      <div class="aspect-square basis-45">
+        <img
+          onerror="hideParentElement(this)"
+          class="h-full max-h-full w-full max-w-full rounded-lg object-cover object-center"
           src="./assets/images/${id}/gallery02.png"
           alt=""
           onclick="galleryView(this)"
         />
       </div>
+      <div class="aspect-square basis-45">
+        <img
+          onerror="hideParentElement(this)"
+          class="h-full max-h-full w-full max-w-full rounded-lg object-cover object-center"
+          src="./assets/images/${id}/gallery02.gif"
+          alt=""
+          onclick="galleryView(this)"
+        />
+      </div>
+
       <div class="aspect-square basis-45">
         <img
           onerror="hideParentElement(this)"
@@ -94,11 +115,31 @@ export function StudentTemplate(data, id) {
         <img
           onerror="hideParentElement(this)"
           class="h-full max-h-full w-full max-w-full rounded-lg object-cover object-center"
+          src="./assets/images/${id}/gallery03.gif"
+          alt=""
+          onclick="galleryView(this)"
+        />
+      </div>
+
+      <div class="aspect-square basis-45">
+        <img
+          onerror="hideParentElement(this)"
+          class="h-full max-h-full w-full max-w-full rounded-lg object-cover object-center"
           src="./assets/images/${id}/gallery04.png"
           alt=""
           onclick="galleryView(this)"
         />
       </div>
+      <div class="aspect-square basis-45">
+        <img
+          onerror="hideParentElement(this)"
+          class="h-full max-h-full w-full max-w-full rounded-lg object-cover object-center"
+          src="./assets/images/${id}/gallery04.gif"
+          alt=""
+          onclick="galleryView(this)"
+        />
+      </div>
+
       <div class="aspect-square basis-45">
         <img
           onerror="hideParentElement(this)"
@@ -112,7 +153,26 @@ export function StudentTemplate(data, id) {
         <img
           onerror="hideParentElement(this)"
           class="h-full max-h-full w-full max-w-full rounded-lg object-cover object-center"
+          src="./assets/images/${id}/gallery05.gif"
+          alt=""
+          onclick="galleryView(this)"
+        />
+      </div>
+      
+      <div class="aspect-square basis-45">
+        <img
+          onerror="hideParentElement(this)"
+          class="h-full max-h-full w-full max-w-full rounded-lg object-cover object-center"
           src="./assets/images/${id}/gallery06.png"
+          alt=""
+          onclick="galleryView(this)"
+        />
+      </div>
+      <div class="aspect-square basis-45">
+        <img
+          onerror="hideParentElement(this)"
+          class="h-full max-h-full w-full max-w-full rounded-lg object-cover object-center"
+          src="./assets/images/${id}/gallery06.gif"
           alt=""
           onclick="galleryView(this)"
         />
